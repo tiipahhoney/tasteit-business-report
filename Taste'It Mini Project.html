@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste'It - Laporan Perniagaan Lengkap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #fdfaf6;
+            color: #5d534a;
+            line-height: 1.8;
+            font-family: 'Source Serif Pro', serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #8b7355;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #e8d5c4, #d4b896);
+            color: #5d534a;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 32px;
+            color: #8b7355;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: #5d534a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(139, 115, 85, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+        }
+
+        .section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+/* Hero Section dengan Gambar Background */
+.hero {
+    background: linear-gradient(rgba(232, 213, 196, 0.8), rgba(212, 184, 150, 0.8)), 
+                url('C:\Users\U S E R\Downloads\WhatsApp Image 2025-11-14 at 13.07.38_443a961a.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #5d534a;
+    text-align: center;
+    padding: 150px 0;
+    margin-bottom: 50px;
+}
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #5d534a;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4b896, #b89b7d);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(139, 115, 85, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(139, 115, 85, 0.3);
+            background: linear-gradient(135deg, #b89b7d, #a08568);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            color: #8b7355;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #e8d5c4, #d4b896);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #f0e6d8;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Team Section */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-card {
+            text-align: left;
+        }
+        
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8d5c4, #d4b896);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+/* Team Avatar dengan Gambar */
+.team-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 4px solid #d4b896;
+    box-shadow: 0 4px 10px rgba(139, 115, 85, 0.2);
+}
+
+.team-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}        
+        .team-name {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #8b7355;
+            text-align: center;
+        }
+        
+        .team-position {
+            color: #a08568;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .personal-highlight {
+            background: #f8f4f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #d4b896;
+        }
+
+        /* Finance */
+        .finance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5ede3, #e8d5c4);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8b7355;
+            margin-bottom: 10px;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e8d5c4, #d4b896);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #8b7355, #6b5a45);
+            color: #f0e6d8;
+            padding: 40px 0 20px;
+            border-radius: 15px 15px 0 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #e8d5c4;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #d4b896;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #f0e6d8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 184, 150, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8d5c4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: rgba(212, 184, 150, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 184, 150, 0.3);
+            color: #d4b896;
+            font-size: 14px;
+        }
+        /* Product Images */
+.product-img {
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(139, 115, 85, 0.1);
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-img img:hover {
+    transform: scale(1.05);
+}
+/* Gallery Section */
+.gallery-section {
+    margin: 50px 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(139, 115, 85, 0.1);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+.gallery-caption {
+    padding: 15px;
+    background: white;
+    text-align: center;
+    font-weight: 500;
+    color: #8b7355;
+}
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .main-content {
+                margin-top: 140px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon"><i class="bi bi-egg-fried"></i></span>
+                    <span>Taste'It</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')"><i class="bi bi-house"></i> Home</a></li>
+                        <li><a href="#" onclick="showSection('company')"><i class="bi bi-building"></i> Company</a></li>
+                        <li><a href="#" onclick="showSection('project')"><i class="bi bi-box"></i> Project</a></li>
+                        <li><a href="#" onclick="showSection('strategy')"><i class="bi bi-graph-up"></i> Strategy</a></li>
+                        <li><a href="#" onclick="showSection('finance')"><i class="bi bi-cash-coin"></i> Finance</a></li>
+                        <li><a href="#" onclick="showSection('summary')"><i class="bi bi-file-text"></i> Summary</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Taste'It Business Report</h1>
+                    <p>Laporan Perniagaan Komprehensif - Samyang Omelet & Bobamilk</p>
+                    <button class="btn" onclick="showSection('company')">
+                        <i class="bi bi-arrow-right"></i> Mulakan Laporan
+                    </button>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="card">
+                    <h2 class="section-title">Ringkasan Eksekutif</h2>
+                    
+                    <p>Perniagaan Taste'It telah ditubuhkan secara rasmi pada 8 Ogos 2025 sebagai sebuah entiti perniagaan perkongsian yang dianggotai oleh tiga orang pelajar Diploma Teknologi Maklumat dari Politeknik Besut, Terengganu. Sebagai projek dalam kursus Cyberpreneurship, penubuhan syarikat ini berasaskan kepada visi untuk menggabungkan pengetahuan teknologi maklumat dengan prinsip keusahawanan dalam menyediakan produk makanan dan minuman moden yang berkualiti tinggi kepada komuniti setempat.</p>
+                    
+                    <p>Bermula sebagai projek akademik, Taste'It telah berkembang menjadi perniagaan sebenar yang membuktikan bahawa pengetahuan teknologi boleh disinergikan dengan industri makanan untuk mencipta nilai komersial yang memberangsangkan. Penglibatan kami sebagai pelajar IT dalam industri makanan membolehkan kami membangunkan sistem pengurusan digital yang efisien dan strategi pemasaran inovatif yang memanfaatkan sepenuhnya platform media sosial.</p>
+                    
+                    <p>Produk utama yang menjadi teras perniagaan kami terdiri daripada Samyang Omelet yang menawarkan tiga variasi berbeza (Regular, Special, dan Jumbo) serta minuman Bobamilk yang disediakan dengan pendekatan estetik moden dan mengekalkan rasa premium. Setiap produk dihasilkan dengan penekanan terhadap kualiti bahan mentah dan teknik penyediaan yang konsisten, mencerminkan komitmen kami terhadap kepuasan pelanggan.</p>
+                    
+                    <p>Pasaran sasaran utama kami merangkumi demografi pelajar institusi pengajian tinggi, golongan remaja, dan orang dewasa muda yang mempunyai kecenderungan terhadap makanan trend semasa serta minuman segar yang berkualiti. Dari aspek strategi pemasaran, kami telah melaksanakan pendekatan multi-channel yang memanfaatkan kepakaran IT kami dengan penerimaan tempahan melalui platform digital, penyediaan perkhidmatan penghantaran, serta pembungkusan yang menarik dan praktikal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Section -->
+        <section id="company" class="section">
+            <div class="container">
+                <h2 class="section-title">Company Profile</h2>
+                
+                <div class="card">
+                    <h3>Latar Belakang Syarikat</h3>
+                    <p><strong>Nama Perniagaan:</strong> Taste'It</p>
+                    <p><strong>Alamat Perniagaan:</strong> Politeknik Besut Terengganu, Jalan Bukit Keluang, 22200 Besut, Terengganu</p>
+                    <p><strong>Alamat Surat-menyurat:</strong> Politeknik Besut Terengganu, Jalan Bukit Keluang, 22200 Besut, Terengganu</p>
+                    <p><strong>Alamat Emel Rasmi:</strong> tastelt.corner@gmail.com</p>
+                    <p><strong>Platform TikTok:</strong> https://www.tiktok.com/@tastelt945</p>
+                    <p><strong>Platform Instagram:</strong> https://www.instagram.com/_taste.itly/</p>
+                    <p><strong>Nombor Telefon Perhubungan:</strong> 011-1086 1358 (WhatsApp/Telegram)</p>
+                    <p><strong>Struktur Perniagaan:</strong> Perkongsian</p>
+                    <p><strong>Aktiviti Perniagaan Utama:</strong> Penjualan makanan dan minuman (Samyang Omelet & Bobamilk)</p>
+                    <p><strong>Tarikh Penubuhan Rasmi:</strong> 8 Ogos 2025</p>
+                    <p><strong>Modal Permulaan:</strong> RM125.00</p>
+                    <p><strong>Maklumat Perbankan:</strong> Bank Islam Malaysia Berhad, Akaun Perkongsian, No. Akaun: 0309002106910</p>
+                </div>
+
+                <h3 class="section-title">Ahli Pasukan Pengasas</h3>
+                <div class="team-members">
+                    <!-- Ahli 1 -->
+                    <div class="card team-card">
+    <div class="team-avatar">
+        <img src="C:\Users\U S E R\Downloads\WhatsApp Image 2025-11-14 at 13.04.28_4e3fa431.jpg" alt="Nurul Hidayah" class="team-avatar-img">
+    </div>
+    <h3 class="team-name">Nurul Hidayah Binti Mohd Anuar</h3>
+                        <p class="team-position">Eksekutif Kewangan</p>
+                        
+                        <div class="personal-info">
+                            <h4>Latar Belakang Peribadi</h4>
+                            <p>Beliau merupakan seorang pelajar berusia 21 tahun yang sedang menuntut dalam program Diploma Teknologi Maklumat di Politeknik Besut. Berasal dari Kampung Pak Mayong, Tok Bali di Pasir Puteh, Kelantan, beliau membawa bersama nilai-nilai usaha dan ketekunan yang dipupuk sejak kecil. Sebagai pelajar IT, beliau mengaplikasikan pengetahuan digital dalam pengurusan kewangan yang sistematik.</p>
+                        </div>
+                        
+                        <div class="personal-highlights">
+                            <h4>Ciri-ciri Professional</h4>
+                            <div class="personal-highlight">
+                                <strong>Pemikir Strategik:</strong> Mempunyai keupayaan analitikal yang tinggi dalam merancang strategi kewangan dan melihat gambaran besar hala tuju perniagaan untuk jangka masa panjang, menggunakan pendekatan data-driven dalam membuat keputusan kewangan.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Komunikator Berkesan:</strong> Mahir dalam menyampaikan idea kompleks dengan cara yang mudah difahami serta memiliki kemahiran interpersonal yang baik dalam berinteraksi dengan semua pihak berkepentingan termasuk pembekal dan pelanggan.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Pembina Jenama:</strong> Mempunyai visi yang jelas dalam membentuk identiti jenama yang kukuh dan berdaya saing dalam pasaran sedia ada, dengan penekanan terhadap nilai dan positioning yang tepat.
+                            </div>
+                        </div>
+                        
+                        <div class="role-responsibility">
+                            <h4>Peranan & Tanggungjawab</h4>
+                            <p>Sebagai Eksekutif Kewangan, beliau bertanggungjawab sepenuhnya terhadap pengurusan semua aspek kewangan syarikat termasuk pemantauan aliran tunai, penyediaan laporan kewangan, pengurusan belanjawan, dan memastikan ketelusan serta akauntabiliti dalam semua urusan kewangan. Beliau juga memastikan sistem rekod kewangan digital berfungsi dengan cekap.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ahli 2 -->
+                    <div class="card team-card">
+    <div class="team-avatar">
+        <img src="C:\Users\U S E R\Downloads\WhatsApp Image 2025-11-14 at 12.58.30_c5908fa2.jpg" alt="Tuan Nur Awatif" class="team-avatar-img">
+    </div>
+    <h3 class="team-name">Tuan Nur Awatif Binti Tuan Abdullah Sanusi</h3>
+                        <p class="team-position">Pengurus</p>
+                        
+                        <div class="personal-info">
+                            <h4>Latar Belakang Peribadi</h4>
+                            <p>Berusia 19 tahun dan berasal dari Kampung Tasek Pauh, Pasir Puteh, Kelantan. Sebagai pelajar Diploma Teknologi Maklumat, beliau menggabungkan pengetahuan teknologi dengan kemahiran pengurusan perniagaan untuk memacu kejayaan syarikat. Latar belakang IT membolehkan beliau memahami dan melaksanakan sistem pengurusan digital yang cekap.</p>
+                        </div>
+                        
+                        <div class="personal-highlights">
+                            <h4>Ciri-ciri Kepimpinan</h4>
+                            <div class="personal-highlight">
+                                <strong>Pemimpin Berwawasan:</strong> Mempunyai kemampuan untuk memimpin dengan menggabungkan ketegasan dan empati, mencipta persekitaran kerja yang positif dan produktif serta mampu menginspirasi pasukan ke arah pencapaian matlamat bersama.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Pendorong Pertumbuhan:</strong> Sentiasa mencari dan merebut peluang untuk mengembangkan perniagaan melalui inovasi dan penambahbaikan berterusan, dengan menggunakan analisis data untuk mengenal pasti trend pasaran.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Pengurus Operasi:</strong> Mahir dalam menyelia dan mentadbir keseluruhan aspek operasi syarikat untuk memastikan kelancaran dan kecekapan proses pengeluaran, dengan penekanan terhadap optimisasi melalui teknologi.
+                            </div>
+                        </div>
+                        
+                        <div class="role-responsibility">
+                            <h4>Peranan & Tanggungjawab</h4>
+                            <p>Sebagai Pengurus, beliau memikul tanggungjawab utama dalam memastikan operasi perniagaan berjalan dengan teratur dan berkesan. Tugas beliau termasuk memimpin perancangan strategik, membuat keputusan operasi penting, serta mengurus perjalanan syarikat secara menyeluruh untuk memastikan pencapaian objektif perniagaan. Beliau juga mentadbir sistem digital syarikat.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ahli 3 -->
+                    <div class="card team-card">
+    <div class="team-avatar">
+        <img src="C:\Users\U S E R\Downloads\WhatsApp Image 2025-11-14 at 13.06.18_7842d096.jpg" alt="Siti Sumaiyyah" class="team-avatar-img">
+    </div>
+    <h3 class="team-name">Siti Sumaiyyah Binti Mohd Asraf</h3>
+
+                        <p class="team-position">Eksekutif Operasi & Marketing</p>
+                        
+                        <div class="personal-info">
+                            <h4>Latar Belakang Peribadi</h4>
+                            <p>Berusia 19 tahun dan berasal dari Kampung Bukit Kenak, Jerteh, Besut, Terengganu. Sebagai pelajar Diploma Teknologi Maklumat, beliau mempunyai minat yang mendalam terhadap bidang pemasaran digital dan pengurusan operasi perniagaan. Kepakaran IT beliau diaplikasikan dalam membangunkan strategi pemasaran digital yang berkesan.</p>
+                        </div>
+                        
+                        <div class="personal-highlights">
+                            <h4>Kemahiran Specialis</h4>
+                            <div class="personal-highlight">
+                                <strong>Pakar Pemasaran Digital:</strong> Mempunyai kepakaran dalam merancang dan melaksanakan kempen pemasaran digital yang berkesan melalui pelbagai platform media sosial, dengan menggunakan analitik data untuk mengukur keberkesanan kempen.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Pengurus Hubungan Pelanggan:</strong> Mahir dalam membina dan mengekalkan hubungan yang baik dengan pelanggan serta memahami keperluan dan preferensi pasaran sasaran melalui sistem maklum balas digital yang dibangunkan.
+                            </div>
+                            <div class="personal-highlight">
+                                <strong>Penyelaras Operasi:</strong> Mempunyai kemampuan untuk mengatur dan menyelia proses operasi dengan cekap untuk memastikan kualiti produk yang konsisten, dengan menggunakan pendekatan sistematik berdasarkan pengetahuan IT.
+                            </div>
+                        </div>
+                        
+                        <div class="role-responsibility">
+                            <h4>Peranan & Tanggungjawab</h4>
+                            <p>Dalam kapasiti sebagai Eksekutif Operasi & Marketing, beliau bertanggungjawab dalam merancang dan melaksanakan strategi pemasaran, mengurus media sosial syarikat, menjalankan kajian pasaran, serta memastikan kelancaran operasi harian dan kualiti produk yang dihasilkan. Beliau menggunakan kemahiran IT dalam menganalisis data pasaran untuk pembuatan keputusan strategik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Section -->
+        <section id="project" class="section">
+            <div class="container">
+                <h2 class="section-title">Project Analysis</h2>
+                
+                <div class="card">
+                    <h3>Latar Belakang Projek</h3>
+                    <p>Projek Taste'It dilaksanakan sebagai sebahagian daripada keperluan kursus Cyberpreneurship di Politeknik Besut yang bertujuan untuk memberikan pendedahan praktikal kepada pelajar dalam bidang keusahawanan dan pengurusan perniagaan. Sebagai pelajar Teknologi Maklumat, kami menggabungkan elemen teknologi dengan prinsip-prinsip perniagaan tradisional untuk mencipta model perniagaan yang inovatif dan relevan dengan perkembangan semasa.</p>
+                    
+                    <p>Pemilihan produk Samyang Omelet dan Bobamilk adalah berdasarkan kepada analisis pasaran yang mendalam yang menunjukkan terdapat permintaan yang tinggi terhadap makanan dan minuman moden dalam kalangan komuniti pelajar. Produk ini dipilih kerana mempunyai nilai komersial yang baik, kos pengeluaran yang terkawal, dan potensi untuk diferensiasi dalam pasaran yang kompetitif. Kami juga membangunkan sistem pengurusan digital yang membolehkan operasi yang lebih cekap dan efektif.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Analisis Produk Terperinci</h3>
+                    
+                    <h4>Samyang Omelet</h4>
+                    <p>Produk Samyang Omelet kami menawarkan gabungan unik antara mi Samyang yang terkenal dengan kepedasan ikoniknya dan telur omelet yang lembut. Sebagai pelajar IT, kami telah membangunkan sistem piawaian kualiti digital untuk memastikan konsistensi rasa dan kualiti setiap hidangan. Terdapat tiga variasi yang ditawarkan untuk memenuhi preferensi pelanggan yang berbeza:</p>
+                    
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h5>Regular</h5>
+                            <p>Harga: RM5.00</p>
+                            <p>Kombinasi asas yang sempurna untuk pengalaman pertama dengan rasa autentik Korea</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h5>Special</h5>
+                            <p>Harga: RM6.00</p>
+                            <p>Dengan tambahan telur dan bahan premium untuk pengalaman yang lebih istimewa</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h5>Jumbo</h5>
+                            <p>Harga: RM7.00</p>
+                            <p>Saiz maksimum dengan double ramen dan topping lengkap untuk peminat tegar</p>
+                        </div>
+                    </div>
+
+                    <h4>Bobamilk</h4>
+                    <p>Minuman Bobamilk kami dihasilkan dengan menggunakan susu segar berkualiti tinggi dan boba yang dimasak dengan sempurna untuk mengekalkan tekstur yang ideal. Kami menggunakan sistem kawalan kualiti digital untuk memastikan setiap minuman memenuhi piawaian yang ditetapkan. Terdapat tiga pilihan rasa yang disediakan:</p>
+                    
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h5>Original</h5>
+                            <p>Harga: RM4.00</p>
+                            <p>Rasa klasik yang menyegarkan dengan boba lembut dan susu segar</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h5>Special</h5>
+                            <p>Harga: RM4.50</p>
+                            <p>Dengan krim spesial dan boba premium untuk tekstur yang lebih kaya</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h5>Strawberry</h5>
+                            <p>Harga: RM5.00</p>
+                            <p>Perpaduan susu dengan rasa strawberi segar yang sempurna</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Proses Operasi Terperinci</h3>
+                    <p>Proses pengeluaran produk kami dijalankan dengan teliti melalui beberapa peringkat utama untuk memastikan kualiti dan konsistensi yang tinggi. Sebagai pelajar IT, kami telah mengintegrasikan sistem digital dalam setiap langkah operasi untuk meningkatkan kecekapan dan ketepatan:</p>
+                    
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h5>Penyediaan Bahan</h5>
+                            <p>Pemilihan dan penyediaan bahan mentah berkualiti menggunakan sistem inventori digital</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h5>Penerimaan Tempahan</h5>
+                            <p>Sistem pengurusan tempahan digital melalui WhatsApp dan Instagram</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h5>Penyediaan Produk</h5>
+                            <p>Proses masakan mengikut piawaian yang ditetapkan dengan kawalan kualiti berterusan</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h5>Kawalan Kualiti</h5>
+                            <p>Pemeriksaan kualiti sebelum penghantaran menggunakan checklist digital</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <h5>Pembungkusan</h5>
+                            <p>Pembungkusan yang selamat dan menarik dengan branding yang konsisten</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">6</div>
+                            <h5>Penghantaran</h5>
+                            <p>Perkhidmatan penghantaran yang cekap dengan sistem tracking mudah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategy Section -->
+        <section id="strategy" class="section">
+            <div class="container">
+                <h2 class="section-title">Strategic Planning</h2>
+                
+                <div class="card">
+                    <h3>Visi, Misi & Objektif Perniagaan</h3>
+                    
+                    <h4>Visi</h4>
+                    <p>"Menjadi perniagaan makanan dan minuman pilihan utama belia di kawasan Besut yang dikenali dengan kualiti produk yang konsisten, perkhidmatan yang cemerlang, dan nilai inovasi yang berterusan, dengan memanfaatkan sepenuhnya kepakaran teknologi maklumat dalam operasi dan pengurusan."</p>
+                    
+                    <h4>Misi</h4>
+                    <p>"Menyediakan produk makanan dan minuman berkualiti tinggi dengan penekanan terhadap rasa autentik, menggunakan bahan-bahan segar, disertai dengan perkhidmatan yang pantas dan mesra pelanggan, serta pembungkusan yang menarik dan mesra alam, sambil mengintegrasikan penyelesaian teknologi inovatif dalam setiap aspek operasi."</p>
+                    
+                    <h4>Objektif Strategik</h4>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li>Mencapai purata jualan sebanyak 40 unit produk sehari dalam tempoh satu bulan pertama operasi melalui strategi pemasaran digital yang efektif</li>
+                        <li>Membina asas pelanggan tetap seramai 100 orang dalam tempoh satu bulan melalui platform Instagram dengan engagement rate melebihi 10%</li>
+                        <li>Mengekalkan kadar kepuasan pelanggan melebihi 90% melalui sistem maklum balas digital yang berkesan dan responsif</li>
+                        <li>Memperkenalkan sekurang-kurangnya dua varian produk baru setiap semester untuk mengekalkan daya tarikan pasaran dan relevan dengan trend semasa</li>
+                        <li>Mengembangkan sistem operasi digital untuk meningkatkan kecekapan sebanyak 30% dalam tempoh enam bulan pertama</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Analisis SWOT</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h4>Kekuatan (Strengths)</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Lokasi strategik di kawasan institusi pengajian tinggi dengan akses kepada pasaran sasaran utama</li>
+                                <li>Produk yang mengikut trend semasa dan diminati ramai dalam kalangan generasi muda</li>
+                                <li>Pasukan muda yang dinamik, kreatif dan mempunyai kepakaran dalam teknologi maklumat</li>
+                                <li>Kos operasi yang rendah dan terkawal dengan sistem pengurusan yang efisien</li>
+                                <li>Kemahiran digital yang membolehkan pemasaran dan operasi yang lebih efektif</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Kelemahan (Weaknesses)</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Pengalaman perniagaan yang terhadap dalam industri makanan dan minuman</li>
+                                <li>Sumber kewangan yang terhadap untuk pengembangan yang lebih agresif</li>
+                                <li>Infrastruktur dan peralatan yang terhadap berbanding pesaing yang lebih besar</li>
+                                <li>Rangkaian pembekal yang terhadap dan bergantung kepada pembekal tempatan</li>
+                                <li>Ketidaktentuan jadual operasi akibat komitmen akademik sebagai pelajar</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Peluang (Opportunities)</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Pasaran pelajar yang besar dan berkembang di sekitar kawasan Politeknik Besut</li>
+                                <li>Trend makanan dan minuman Korea yang semakin popular dalam kalangan generasi muda</li>
+                                <li>Platform digital yang memudahkan pemasaran dengan kos yang rendah dan reach yang luas</li>
+                                <li>Potensi kerjasama dengan kelab dan persatuan pelajar untuk program khas dan event</li>
+                                <li>Permintaan yang semakin meningkat untuk makanan yang Instagrammable dan social media friendly</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Ancaman (Threats)</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Persaingan sengit dengan penjual makanan yang sedia ada di kawasan yang sama</li>
+                                <li>Perubahan citarasa dan preferensi pelanggan yang pantas dan sukar diramal</li>
+                                <li>Faktor musim dan cuaca yang mempengaruhi pola jualan dan permintaan</li>
+                                <li>Kenaikan harga bahan mentah yang boleh menjejaskan margin keuntungan</li>
+                                <li>Ketidaktentuan ekonomi yang boleh menjejaskan kuasa beli pelanggan sasaran</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Strategi Pemasaran Komprehensif</h3>
+                    
+                    <h4>Strategi Produk</h4>
+                    <p>Kami memberi tumpuan kepada pembungkusan yang bukan sahaja menarik dari segi visual tetapi juga functional dan mesra alam. Setiap produk dibungkus dengan kemas dan selamat menggunakan bekas kertas tahan panas untuk Samyang Omelet dan cawan plastik berkualiti tinggi untuk Bobamilk. Logo Taste'It yang colorful dan mudah diingati menjadi identiti visual utama jenama kami. Sebagai pelajar IT, kami juga membangunkan sistem kod QR pada pembungkusan untuk memudahkan maklum balas pelanggan dan program loyalty digital.</p>
+                    
+                    <h4>Strategi Harga</h4>
+                    <p>Struktur harga kami ditetapkan berdasarkan kajian pasaran yang mendalam dan mengambil kira kemampuan kewangan segmen pasaran sasaran utama iaitu pelajar. Harga yang berpatutan antara RM4 hingga RM7 disokong dengan tawaran combo istimewa yang memberikan nilai tambah kepada pelanggan serta program promosi berkala yang dirancang untuk meningkatkan volume jualan. Kami menggunakan analisis data untuk menentukan titik harga optimum yang mengimbangi antara daya saing dan keuntungan.</p>
+                    
+                    <h4>Strategi Promosi</h4>
+                    <p>Pendekatan pemasaran kami memanfaatkan sepenuhnya platform digital yang aktif digunakan oleh sasaran pasaran kami. Strategi ini merangkumi pemasaran melalui WhatsApp untuk komunikasi langsung dengan pelanggan, Instagram untuk pembinaan jenama visual, dan TikTok untuk menjangkau khalayak yang lebih luas melalui kandungan video yang menarik dan interaktif. Sebagai pelajar IT, kami menggunakan alat analitik untuk mengukur keberkesanan kempen dan membuat penambahbaikan berasaskan data.</p>
+                    
+                    <h4>Strategi Edaran</h4>
+                    <p>Sistem edaran kami menggabungkan pendekatan tradisional dan moden dengan operasi booth jualan fizikal di lokasi strategik serta perkhidmatan tempahan dalam talian yang disokong oleh pilihan penghantaran COD dan pickup sendiri. Fleksibiliti dalam kaedah edaran ini membolehkan kami memenuhi pelbagai keperluan dan preferensi pelanggan. Kami juga membangunkan sistem tracking mudah untuk memastikan ketelusan dalam proses penghantaran.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance Section -->
+        <section id="finance" class="section">
+            <div class="container">
+                <h2 class="section-title">Financial Analysis</h2>
+                
+                <div class="finance-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">RM125</div>
+                        <p>Modal Permulaan</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">RM1,128.45</div>
+                        <p>Jumlah Jualan</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">RM978.57</div>
+                        <p>Keuntungan Bersih</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">784%</div>
+                        <p>Return on Investment</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Analisis Kewangan Terperinci</h3>
+                    
+                    <p>Perniagaan Taste'It telah menunjukkan prestasi kewangan yang memberangsangkan sejak penubuhannya. Dengan modal permulaan sebanyak RM125, syarikat berjaya menjana jumlah jualan kumulatif sebanyak RM1,128.45, menghasilkan keuntungan bersih sebanyak RM978.57. Pencapaian ini mewakili kadar pulangan pelaburan (ROI) yang sangat mengagumkan iaitu 784%, membuktikan keberkesanan model perniagaan yang dilaksanakan dan keupayaan kami sebagai pelajar IT dalam mengurus operasi kewangan dengan cekap.</p>
+                    
+                    <p>Kejayaan kewangan ini dicapai melalui pengurusan kos yang prudent dan strategik. Sebagai pelajar yang mempunyai latar belakang teknologi, kami telah membangunkan sistem rekod kewangan digital yang membolehkan pemantauan real-time terhadap aliran tunai dan perbelanjaan. Pendekatan data-driven dalam pengurusan kewangan membolehkan kami membuat keputusan yang tepat mengenai pengawalan kos dan penetapan harga.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                        <div>
+                            <h4>Struktur Kos Pelaksanaan</h4>
+                            <p>Kos bahan mentah: RM115.88</p>
+                            <p>Kos operasi: RM34.00</p>
+                            <p><strong>Jumlah kos pelaksanaan: RM149.88</strong></p>
+                        </div>
+                        <div>
+                            <h4>Struktur Pendapatan</h4>
+                            <p>Jumlah jualan: RM1,128.45</p>
+                            <p><strong>Untung bersih: RM978.57</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Analisis Bahan Mentah & Kos Operasi</h3>
+                    
+                    <p>Pengurusan kos yang cekap merupakan faktor kritikal dalam kejayaan kewangan syarikat. Berikut adalah pecahan terperinci kos bahan mentah dan operasi yang dikendalikan dengan teliti:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h4>Bahan Mentah</h4>
+                            <p>Ramen: RM17.89</p>
+                            <p>Telur: RM13.00</p>
+                            <p>Cheese: RM17.50</p>
+                            <p>Mayonis: RM12.90</p>
+                            <p>Boba: RM21.50</p>
+                            <p>Ais: RM2.00</p>
+                            <p>Susu: RM7.20</p>
+                            <p>Minyak Masak: RM15.99</p>
+                            <p>Blackpaper: RM7.90</p>
+                        </div>
+                        <div>
+                            <h4>Kos Operasi</h4>
+                            <p>Bekas Plastik: RM6.90</p>
+                            <p>Plastik: RM2.00</p>
+                            <p>Garfu: RM1.20</p>
+                            <p>Straw: RM4.00</p>
+                            <p>Gas: RM3.90</p>
+                            <p>Pan: RM16.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Proyeksi Kewangan Masa Depan</h3>
+                    
+                    <p>Berdasarkan prestasi semasa dan analisis trend pasaran, kami meramalkan pertumbuhan yang berterusan dalam tempoh enam bulan akan datang. Sasaran kami termasuk meningkatkan jumlah jualan bulanan sebanyak 20% melalui pengenalan produk baru dan pengembangan strategi pemasaran. Pelan kewangan jangka panjang termasuk pelaburan dalam peralatan yang lebih cekap dan pertimbangan untuk pengembangan ke lokasi baharu.</p>
+                    
+                    <p>Strategi pengurusan kewangan yang berhemat akan diteruskan dengan penekanan terhadap pengoptimuman kos tanpa menjejaskan kualiti produk. Sebagai pelajar IT, kami akan terus membangunkan sistem kewangan digital yang lebih canggih untuk analisis yang lebih mendalam dan ramalan yang lebih tepat. Pendekatan ini akan memastikan kelestarian kewangan syarikat dan membuka peluang untuk pertumbuhan yang lebih agresif pada masa hadapan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section id="summary" class="section">
+            <div class="container">
+                <h2 class="section-title">Executive Summary</h2>
+                
+                <div class="card">
+                    <h3>Pencapaian & Prestasi Utama</h3>
+                    
+                    <p>Sepanjang tempoh pelaksanaan projek ini, Taste'It telah mencapai beberapa kejayaan signifikan yang membuktikan daya maju model perniagaan yang dilaksanakan. Kejayaan utama termasuk keupayaan untuk menarik minat komuniti pelajar yang luas, menjana keuntungan yang memberangsangkan dalam tempoh yang singkat, membina asas pelanggan tetap yang setia, serta menerima sambutan yang sangat positif terhadap kualiti produk yang ditawarkan.</p>
+                    
+                    <p>Pencapaian dari segi penjanaan pendapatan amat membanggakan dengan keupayaan untuk menghasilkan pulangan pelaburan melebihi 700% dalam tempoh operasi yang terhadap. Kejayaan ini tidak hanya membuktikan konsep perniagaan yang kukuh tetapi juga menunjukkan kemampuan pasukan dalam melaksanakan strategi yang efektif. Sebagai pelajar IT, kami berjaya membuktikan bahawa pengetahuan teknologi boleh diaplikasikan dengan berkesan dalam industri makanan untuk mencipta nilai tambah yang ketara.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Cabaran & Penyelesaian</h3>
+                    
+                    <p>Beberapa cabaran signifikan telah berjaya diatasi sepanjang perjalanan perniagaan ini. Antaranya termasuk persaingan sengit dengan penjual makanan lain di kawasan yang sama, keperluan untuk pengurusan stok yang optimum bagi mengelakkan pembaziran, serta pengaruh faktor cuaca yang kadangkala mempengaruhi pola jualan. Sebagai pelajar yang mempunyai komitmen akademik, pengurusan masa antara studi dan perniagaan juga merupakan cabaran yang perlu diuruskan dengan bijak.</p>
+                    
+                    <p>Bagi menangani cabaran-cabaran ini, kami telah melaksanakan beberapa strategi penyelesaian yang berkesan termasuk sistem pengurusan inventori digital yang lebih sistematik, perancangan menu yang fleksibel berdasarkan musim, serta program promosi yang dirancang khusus untuk hari-hari dengan jualan yang rendah. Kepakaran IT kami membolehkan pembangunan sistem yang membantu dalam pengurusan masa dan sumber dengan lebih cekap.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Cadangan Strategik Masa Depan</h3>
+                    
+                    <p>Berdasarkan analisis prestasi semasa dan maklum balas pelanggan, beberapa inisiatif strategik telah dirancang untuk dilaksanakan dalam fasa seterusnya:</p>
+                    
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li>Pengenalan variasi rasa baharu untuk produk Bobamilk termasuk perisa matcha dan strawberi untuk mempelbagaikan pilihan pelanggan dan mengekalkan daya tarikan produk</li>
+                        <li>Pelaksanaan sistem menu mingguan istimewa yang menampilkan item terhad untuk mencipta rasa urgency dan eksklusiviti dalam kalangan pelanggan</li>
+                        <li>Pembentukan kerjasama strategik dengan kelab dan persatuan pelajar untuk meningkatkan penetrasi pasaran dan kesedaran jenama melalui program kolaborasi</li>
+                        <li>Pengimplementasian sistem tempahan pra-order yang lebih canggih menggunakan platform digital untuk mengurus permintaan puncak dengan lebih cekap</li>
+                        <li>Pertimbangan untuk pengembangan ke lokasi baharu di sekitar kawasan kediaman pelajar yang berpotensi berdasarkan analisis data geospatial</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Refleksi & Pembelajaran</h3>
+                    
+                    <p>Pengalaman menjalankan perniagaan Taste'It telah memberikan pembelajaran yang tidak ternilai kepada semua ahli pasukan. Kami telah memperoleh pemahaman praktikal tentang prinsip-prinsip pengurusan perniagaan, pentingnya perancangan strategik, nilai komunikasi yang efektif dalam pasukan, serta kepentingan memahami keperluan dan tingkah laku pelanggan. Sebagai pelajar IT, kami juga belajar bagaimana mengaplikasikan pengetahuan teknikal dalam konteks perniagaan sebenar.</p>
+                    
+                    <p>Falsafah perniagaan kami kekal teguh: "Taste'It bukan sekadar tentang menjual makanan dan minuman, tetapi tentang mencipta pengalaman makan yang bermakna dan menyenangkan untuk setiap pelanggan. Dari dapur kecil kami sehingga ke tangan anda, setiap hidangan disediakan dengan penuh komitmen, kreativiti, dan perhatian terhadap detail."</p>
+                    
+                    <div style="background: #f8f4f0; padding: 25px; border-radius: 10px; margin-top: 20px; text-align: center;">
+                        <p style="font-style: italic; font-size: 18px; color: #8b7355;">
+                            "Setiap hidangan yang kami sediakan membawa cerita, setiap gigitan mencipta kenangan, dan setiap tegukan menyatukan komuniti. Taste'It - di mana rasa bertemu makna, dan teknologi bertemu tradisi."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Taste'It</h3>
+                    <p>Penyedia produk Samyang Omelet & Bobamilk premium yang komited terhadap kualiti, inovasi, dan kepuasan pelanggan di kawasan Besut, Terengganu.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <ul>
+                        <li><i class="bi bi-geo-alt"></i> Politeknik Besut, Terengganu</li>
+                        <li><i class="bi bi-telephone"></i> 011-1086 1358</li>
+                        <li><i class="bi bi-envelope"></i> tastelt.corner@gmail.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Media Sosial</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/_taste.it/" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@tastelt945" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="https://wa.me/601110861358" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Maklumat Akademik</h3>
+                    <ul>
+                        <li><strong>Kursus:</strong> Cyberpreneurship</li>
+                        <li><strong>Penyelia Projek:</strong> Eni Aryanti Binti Yusoff</li>
+                        <li><strong>Institusi:</strong> Politeknik Besut, Terengganu</li>
+                        <li><strong>Program:</strong> Diploma Teknologi Maklumat</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Taste'It. Semua Hak Cipta Terpelihara. Laporan Perniagaan Komprehensif disediakan oleh kumpulan Cyberpreneurship.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation function
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
